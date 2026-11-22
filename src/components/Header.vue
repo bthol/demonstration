@@ -1,9 +1,12 @@
 <script setup lang="ts">
-// const root = `http://localhost:${import.meta.env.VITE_PORT}`; // development
-const root = "https://demonstration-f118509618ea.herokuapp.com/"; // production
+// const root: URL = new URL(`http://localhost:${import.meta.env.VITE_PORT}`); // development
+const root: URL = new URL('https://demonstration-f118509618ea.herokuapp.com/'); // production
 
 import { ref, watch } from 'vue'
 import ProjectLinks from './ProjectLinks.vue'
+
+const protoCheck = ref<Boolean>(root.protocol === 'http:' || root.protocol === 'https:');
+
 const props = defineProps({
   showMenu: {
     type: Boolean,
@@ -50,9 +53,10 @@ watch(searchFieldRef, (el) => {
     </div>
 
     <div class="website-logo-layout">
-      <a :href="root" rel="noopener noreferrer" class="logo-style">
-        <img src="../assets/images/Demo.jpg" alt="website-logo"/>
+      <a v-if="protoCheck" :href="root.href" rel="noopener noreferrer" class="logo-style">
+        <img src="../assets/images/Demo.jpg" alt="website-logo" />
       </a>
+      <img v-else src="../assets/images/Demo.jpg" alt="website-logo" class="logo-style" />
     </div>
 
     <div class="search-layout">
@@ -168,7 +172,6 @@ header {
 }
 .searching {
   animation: inspector 400ms linear alternate 2;
-  /* animation: inspector 400ms linear forwards 1; */
   position: relative;
 }
 @keyframes inspector {
@@ -193,28 +196,6 @@ header {
     left: 0px;
   }
 }
-/* @keyframes inspector {
-  0% {
-    transform: rotate(0deg);
-    top: 0px;
-  }
-  25% {
-    transform: rotate(-40deg);
-    top: 10px;
-  }
-  50% {
-    transform: rotate(30deg);
-    top: -10px;
-  }
-  75% {
-    transform: rotate(-40deg);
-    top: 0px;
-  }
-  100% {
-    transform: rotate(0deg);
-    top: 0px;
-  }
-} */
 #search-list {
   background-color: var(--solid-color-2);
   grid-column: 1/ span 3;
