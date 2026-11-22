@@ -18,13 +18,19 @@ const searchTerm = ref<string>('');
 const showSearch = ref<boolean>(false);
 const showSearchResults = ref<boolean>(false);
 const searchFieldRef = ref<HTMLInputElement | null>(null);
+const searchResultsKey = ref<number>(0);
 function toggleSearch() {
   showSearch.value = !showSearch.value;
   showSearchResults.value = false;
   searchTerm.value = '';
 };
 function handleSearch() {
-  showSearchResults.value = !showSearchResults.value;
+  // if hidden, reveal
+  if (!showSearchResults.value) {
+    showSearchResults.value = !showSearchResults.value;
+  }
+  // force rerender with new search term
+  searchResultsKey.value += 1;
 };
 watch(searchFieldRef, (el) => {
   if (el) {
@@ -58,7 +64,7 @@ watch(searchFieldRef, (el) => {
         <input ref="searchFieldRef" v-model.trim.lazy="searchTerm" type="text" placeholder="project name" selected>
         <button type="button" @click="handleSearch">search</button>
       </div>
-      <ProjectLinks v-if="showSearchResults" :searchTerm="searchTerm" :searching="true" />
+      <ProjectLinks v-if="showSearchResults" :key="searchResultsKey" :searchTerm="searchTerm" :searching="true" />
     </div>
 
   </header>

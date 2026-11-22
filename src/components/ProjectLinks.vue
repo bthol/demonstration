@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 
-// const root = `http://localhost:${import.meta.env.VITE_PORT}`; // development
-const root = "https://demonstration-f118509618ea.herokuapp.com"; // production
+const root = `http://localhost:${import.meta.env.VITE_PORT}`; // development
+// const root = 'https://demonstration-f118509618ea.herokuapp.com'; // production
 
 const props = defineProps({
   searchTerm: {
@@ -37,7 +37,7 @@ const projectsEntry: Array<{name: string, publishDate: Date}> = [
 
 interface ProjectInterface {
   name: string,
-  url: string,
+  url: URL,
   publishDate: Date
 };
 function formatProjectName(name: string): string {
@@ -79,13 +79,16 @@ function search(searchTerm: string, projects: Array<ProjectInterface>): Array<Pr
 };
 let projects: Array<ProjectInterface> = [];
 projectsEntry.forEach((project) => {
-  projects.push({
-    name: project.name,
-    url: `${root}/projects/${formatProjectName(project.name)}`,
-    publishDate: project.publishDate
-  });
+  const domain: URL = new URL(`${root}/projects/${formatProjectName(project.name)}`);
+  if (domain.protocol === 'http:' || domain.protocol === 'https:') {
+    projects.push({
+      name: project.name,
+      url: domain,
+      publishDate: project.publishDate
+    });
+  }
 });
-
+const noResult = ref<Boolean>(false);
 let results: Array<ProjectInterface> = [];
 if (!props.searching) {
   // order from most to least recent publish date
@@ -97,6 +100,9 @@ if (!props.searching) {
 } else {
   // render results of search
   results = search(props.searchTerm, projects);
+  if (results.length === 0) {
+    noResult.value = true;
+  }
 }
 
 const list = reactive(results);
@@ -106,8 +112,9 @@ const list = reactive(results);
 <template>
 
   <ul class="list-items-layout block-style">
+    <div v-if="noResult">No Such Projects</div>
     <li v-for="(project, index) in list" :key="index">
-      <a :href="project.url" rel="noopener noreferrer">{{ project.name}}</a>
+      <a :href="project.url.href" rel="noopener noreferrer">{{ project.name}}</a>
     </li>
   </ul>
 
