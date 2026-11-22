@@ -21,15 +21,18 @@ const projectsEntry: Array<{name: string, publishDate: Date}> = [
   // project static data
   // date format: yyyy-mm-dd
   {name: 'ConductR', publishDate: new Date('2026-11-15')},
-  // new project names here
-  {name: 'Example1', publishDate: new Date('2026-11-18')},
-  {name: 'Example2', publishDate: new Date('2026-11-19')},
-  {name: 'Filler', publishDate: new Date('2026-10-01')},
-  {name: 'FillerExample', publishDate: new Date('2025-11-11')},
-  {name: 'ExampleFiller', publishDate: new Date('2025-11-11')},
-  {name: 'thisOneToo', publishDate: new Date('2026-11-21')},
-  {name: 'blablabla', publishDate: new Date('2026-11-21')},
-  {name: 'evenifitwas', publishDate: new Date('2026-11-21')},
+  // synthetic data for testing
+  // {name: 'Example1', publishDate: new Date('2026-11-18')},
+  // {name: 'Example2', publishDate: new Date('2026-11-19')},
+  // {name: 'Filler', publishDate: new Date('2026-10-01')},
+  // {name: 'FillerExample', publishDate: new Date('2025-11-11')},
+  // {name: 'ExampleFiller', publishDate: new Date('2025-11-11')},
+  // {name: 'thisOneToo', publishDate: new Date('2026-11-21')},
+  // {name: 'blablabla', publishDate: new Date('2026-11-21')},
+  // {name: 'evenifitwas', publishDate: new Date('2026-11-21')},
+  
+  // new projects here
+  
 ];
 
 interface ProjectInterface {
