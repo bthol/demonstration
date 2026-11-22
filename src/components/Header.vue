@@ -167,10 +167,33 @@ header {
   border-radius: 1px;
 }
 .searching {
-  animation: inspector 500ms linear forwards 1;
+  animation: inspector 400ms linear alternate 2;
+  /* animation: inspector 400ms linear forwards 1; */
   position: relative;
 }
 @keyframes inspector {
+  0% {
+    transform: rotate(0deg);
+    top: 0px;
+    left: 0px;
+  }
+  30% {
+    transform: rotate(-5deg);
+    top: -12px;
+    left: -12px;
+  }
+  60% {
+    transform: rotate(-15deg);
+    top: 12px;
+    left: -12px;
+  }
+  100% {
+    transform: rotate(0deg);
+    top: 0px;
+    left: 0px;
+  }
+}
+/* @keyframes inspector {
   0% {
     transform: rotate(0deg);
     top: 0px;
@@ -191,7 +214,7 @@ header {
     transform: rotate(0deg);
     top: 0px;
   }
-}
+} */
 #search-list {
   background-color: var(--solid-color-2);
   grid-column: 1/ span 3;
