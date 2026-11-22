@@ -1,6 +1,9 @@
 <script setup lang="ts">
 // const root = `http://localhost:${import.meta.env.VITE_PORT}`; // development
 const root = "https://demonstration-f118509618ea.herokuapp.com/"; // production
+
+import { ref, watch } from 'vue'
+import ProjectLinks from './ProjectLinks.vue'
 const props = defineProps({
   showMenu: {
     type: Boolean,
@@ -10,6 +13,24 @@ const props = defineProps({
 const emit = defineEmits<{
   (e: 'menuSelected', toggled: boolean): void
 }>()
+// search logic
+const searchTerm = ref<string>('');
+const showSearch = ref<boolean>(false);
+const showSearchResults = ref<boolean>(false);
+const searchFieldRef = ref<HTMLInputElement | null>(null);
+function toggleSearch() {
+  showSearch.value = !showSearch.value;
+  showSearchResults.value = false;
+  searchTerm.value = '';
+};
+function handleSearch() {
+  showSearchResults.value = !showSearchResults.value;
+};
+watch(searchFieldRef, (el) => {
+  if (el) {
+    el.focus()
+  }
+})
 </script>
 
 <template>
@@ -29,8 +50,17 @@ const emit = defineEmits<{
     </div>
 
     <div class="search-layout">
-      <div class="search-icon"></div>
+      <div class="search-icon" :class="{ 'searching': showSearch}" @click="toggleSearch"></div>
     </div>
+
+    <div v-if="showSearch" id="search-list">
+      <div class="searchbar">
+        <input ref="searchFieldRef" v-model.trim.lazy="searchTerm" type="text" placeholder="project name" selected>
+        <button type="button" @click="handleSearch">search</button>
+      </div>
+      <ProjectLinks v-if="showSearchResults" :searchTerm="searchTerm" :searching="true" />
+    </div>
+
   </header>
   <div class="header-flare"></div>
 </template>
@@ -48,7 +78,7 @@ const emit = defineEmits<{
 header {
   display: grid;
   grid-template-columns: 1fr 7fr 1fr;
-  color: var(--font-color-2);
+  color: var(--font-color-1);
   background-color: var(--detail-color-1);
 }
 .header-flare {
@@ -99,7 +129,7 @@ header {
   transform: rotate(-45deg);
   margin: 0px;
   position: relative;
-  top: calc(5px * var(--hamburger-scale) * 1.4142135623730950488016887242097 * -1 / 4.5);
+  top: calc(5px * var(--hamburger-scale) * 1.4142135623730950488016887242097 / 4.5 * -1);
   border-radius: 3px;
 }
 .search-layout {
@@ -129,5 +159,54 @@ header {
   right: calc(-4px * var(--search-scale));
   transform: rotate(-45deg);
   border-radius: 1px;
+}
+.searching {
+  animation: inspector 500ms linear forwards 1;
+  position: relative;
+}
+@keyframes inspector {
+  0% {
+    transform: rotate(0deg);
+    top: 0px;
+  }
+  25% {
+    transform: rotate(-40deg);
+    top: 10px;
+  }
+  50% {
+    transform: rotate(30deg);
+    top: -10px;
+  }
+  75% {
+    transform: rotate(-40deg);
+    top: 0px;
+  }
+  100% {
+    transform: rotate(0deg);
+    top: 0px;
+  }
+}
+#search-list {
+  background-color: var(--solid-color-2);
+  grid-column: 1/ span 3;
+  
+}
+.searchbar {
+  display: grid;
+  grid-template-columns: 8fr 1fr;
+  box-sizing: border-box;
+  margin-bottom: .1rem;
+}
+.searchbar > input {
+  padding-left: 1rem;
+  border-top: 5px solid var(--detail-color-2);
+  border-bottom: 5px solid var(--detail-color-2);
+}
+.searchbar > button {
+  background-color: var(--solid-color-3);
+  border-top: 5px solid var(--detail-color-2);
+  border-bottom: 5px solid var(--detail-color-2);
+  border-left: 5px solid var(--detail-color-2);
+  cursor: pointer;
 }
 </style>

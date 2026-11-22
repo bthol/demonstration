@@ -66,7 +66,7 @@ window.addEventListener('resize', () => {
 const showMenu = ref<boolean>(false);
 function handleMenu() {
   showMenu.value = !showMenu.value;
-}
+};
 </script>
 
 <template>
@@ -84,7 +84,7 @@ function handleMenu() {
 
       <PageTitle :title="titleRef" />
       
-      <Image :fileName="fileName" imgAlt="page-image" imgWidth="50vmin"/>
+      <Image :fileName="fileName" imgAlt="page-image" imgWidth="50vmin" />
       
       <br>
 
@@ -143,17 +143,17 @@ main {
 .slide-open {
   animation: slide-open 240ms cubic-bezier(0.475, 0.170, 0.000, 0.610);
 }
+@media (min-width: 768px) {
+  .aside-left {
+    width: 25vw;
+  }
+}
 @keyframes slide-open {
   0% {
     left: -100%;
   }
   100% {
     left: 0%;
-  }
-}
-@media (min-width: 768px) {
-  .aside-left {
-    width: 25vw;
   }
 }
 </style>

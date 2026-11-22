@@ -4,12 +4,32 @@ import { reactive } from 'vue'
 // const root = `http://localhost:${import.meta.env.VITE_PORT}`; // development
 const root = "https://demonstration-f118509618ea.herokuapp.com"; // production
 
-const projects: Array<{name: string, publishDate: Date}> = [
+const props = defineProps({
+  searchTerm: {
+    type: String,
+    default: "",
+    required: false
+  },
+  searching: {
+    type: Boolean,
+    default: false,
+    required: false
+  },
+});
+
+const projectsEntry: Array<{name: string, publishDate: Date}> = [
   // project static data
   // date format: yyyy-mm-dd
   {name: 'ConductR', publishDate: new Date('2026-11-15')},
   // new project names here
-  
+  {name: 'Example1', publishDate: new Date('2026-11-18')},
+  {name: 'Example2', publishDate: new Date('2026-11-19')},
+  {name: 'Filler', publishDate: new Date('2026-10-01')},
+  {name: 'FillerExample', publishDate: new Date('2025-11-11')},
+  {name: 'ExampleFiller', publishDate: new Date('2025-11-11')},
+  {name: 'thisOneToo', publishDate: new Date('2026-11-21')},
+  {name: 'blablabla', publishDate: new Date('2026-11-21')},
+  {name: 'evenifitwas', publishDate: new Date('2026-11-21')},
 ];
 
 interface ProjectInterface {
@@ -20,28 +40,63 @@ interface ProjectInterface {
 function formatProjectName(name: string): string {
   return name.toLowerCase().replace(/\s+/g, "");
 };
-let projectArr: Array<ProjectInterface> = [];
-projects.forEach((project) => {
-  projectArr.push({
+function publishDateFilter(projectArr: Array<ProjectInterface>, recent: boolean = true): Array<ProjectInterface> {
+  if (recent) {
+    // Decending order: more to less recent
+    return projectArr.sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime());
+  } else {
+    // Ascending order: less to more recent
+    return projectArr.sort((a, b) => a.publishDate.getTime() - b.publishDate.getTime());
+  }
+};
+function search(searchTerm: string, projects: Array<ProjectInterface>): Array<ProjectInterface> {
+  if (searchTerm.length === 0) { return [] };
+  // get project names that include search term
+  let close: Array<ProjectInterface> = []; // project names
+  let match: Array<number> = []; // smaller numbers are closer matches
+  for (let i = 0; i < projects.length; i++) {
+    const project: ProjectInterface | undefined = projects[i];
+    const projectName: string | undefined = project.name;
+    if (projectName !== undefined && projectName.toUpperCase().includes(searchTerm.toUpperCase())) {
+      close.push(project);
+      match.push(projectName.length - searchTerm.length);
+    }
+  }
+  // sort by smallest to greatest difference of match
+  const matchMap: number[][] = match.map((value, index) => [value, index]); // map
+  matchMap.sort((a,b) => a[0] - b[0]); // sort by values
+  const indexes: number[] = matchMap.map(pair => pair[1]); // extract sorted indexes
+  let results: Array<ProjectInterface> = [];
+  for (let i = 0; i < indexes.length; i++) {
+    const index: number | undefined = indexes[i];
+    const project: ProjectInterface | undefined = close[index];
+    results.push(project);
+  }
+  return results;
+};
+let projects: Array<ProjectInterface> = [];
+projectsEntry.forEach((project) => {
+  projects.push({
     name: project.name,
     url: `${root}/projects/${formatProjectName(project.name)}`,
     publishDate: project.publishDate
   });
 });
 
-// filter for recency
-function publishDateFilter(projectArr: Array<ProjectInterface>, recent: boolean = true): Array<ProjectInterface> {
-  if (recent) {
-    // Decending order: more to less recent
-    return projectArr.sort((a, b) => a.publishDate.getTime() - b.publishDate.getTime());
-  } else {
-    // Ascending order: less to more recent
-    return projectArr.sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime());
+let results: Array<ProjectInterface> = [];
+if (!props.searching) {
+  // order from most to least recent publish date
+  results = publishDateFilter(projects);
+  // trim to top ten most recent projects
+  if (results.length > 10) {
+    results.length = 10;
   }
-};
+} else {
+  // render results of search
+  results = search(props.searchTerm, projects);
+}
 
-// display list of filtered values
-const list = reactive(publishDateFilter(projectArr));
+const list = reactive(results);
 
 </script>
 
