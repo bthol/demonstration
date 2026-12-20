@@ -19,7 +19,7 @@ const props = defineProps({
 const projectsEntry: Array<{name: string, publishDate: Date}> = [
   // project static data
   // date format: yyyy-mm-dd
-  {name: 'ConductR', publishDate: new Date('2027-01-01')},
+  {name: 'ConductR', publishDate: new Date('2026-12-20')},
   // synthetic data for testing
   // {name: 'Example1', publishDate: new Date('2026-11-18')},
   // {name: 'Example2', publishDate: new Date('2026-11-19')},

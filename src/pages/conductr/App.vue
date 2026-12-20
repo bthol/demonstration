@@ -14,39 +14,10 @@ const titleRef = ref('ConductR');
 const fileName = ref('ConductR.png');
 
 // specifications
-const fileDownloads: Array<string> = [
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.001',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.002',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.003',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.004',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.005',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.006',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.007',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.008',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.009',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.010',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.011',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.012',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.013',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.014',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.015',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.016',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.017',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.018',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.019',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.020',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.021',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.022',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.023',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.024',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.025',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.026',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.027',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.028',
-];
+const downloadLink: URL = new URL('https://github.com/bthol/Conductr/releases');
+const duplicateLink: URL = new URL('https://github.com/bthol/Conductr/releases'); // security check resource
 const softwareType: string = 'Synth';
 const operatingSystem: string = 'Windows 11';
-const extractionSoftware: string = '7-Zip 26.06 x64';
 const memoryFootprint: string = '250 MB';
 
 // declare new sets for section titles and content
@@ -117,39 +88,35 @@ function handleMenu() {
   showMenu.value = !showMenu.value;
 };
 
-// handle batch download
-async function fileExists(url: string): Promise<boolean> {
-  try {
-    const response = await fetch(url, { method: 'HEAD' });
-    if (response.ok && response.headers.get('content-type') !== 'text/html') {
-      return true; // Returns true if status is 200-299, false for 404/etc.
-    } else {
-      console.error(`response.ok: ${response.ok}`, `content-type: ${response.headers.get('content-type') !== 'text/html'}`)
-      return false;
-    }
-  } catch (err) {
-    console.error(err);
-    return false;
-  }
-};
-async function batchDownload(event: Event) {
+// handle download
+async function linkToAssets(event: Event) {
   const target: HTMLElement | null = event.target as HTMLElement;
-  if (target) {target.innerText = 'downloaded'};
-  for (let i = 0; i < fileDownloads.length; i++) {
-    // validate string
-    const file: string | undefined = fileDownloads[i]; // get string from array
-    if (!file || !file.startsWith('/inst/zips/')) {continue}; // skip bad strings
-    // validate file
-    const exists: boolean = await fileExists(file); // test file existence
-    if (exists) {
-      // download file
-      const link: HTMLAnchorElement = document.createElement('a');
-      link.href = file;
-      link.download = '';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+  if (target && target.classList.contains('element-link-trigger')) {
+    if (downloadLink.href === duplicateLink.href) {
+      if (downloadLink.protocol === 'http:' || downloadLink.protocol === 'https:') {
+
+        const link: HTMLAnchorElement = document.createElement('a');
+        link.rel = 'noopener noreferrer';
+        link.target = '_blank';
+        link.href = downloadLink.toString();
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+      } else {
+        // user feedback
+        target.style.color = 'red';
+        target.innerText = 'error';
+        console.error('URL protocol error');
+      }
+  
+    } else {
+      // user feedback
+      target.style.color = 'red';
+      target.innerText = 'error';
+      console.error(`URL href error`);
     }
+      
   };
 };
 </script>
@@ -179,17 +146,15 @@ async function batchDownload(event: Event) {
               <th scope="col">Link</th>
               <th scope="col">Type</th>
               <th scope="col">OS</th>
-              <th scope="col">Extraction</th>
               <th scope="col">RAM</th>
               <th scope="col">Audio Sample Rate</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td scope="col" style="color: var(--color-blue-500); cursor: pointer;" v-on:click="(event)=>{batchDownload(event)}">download</td>
+              <td class="element-link-trigger" scope="col" style="color: var(--color-blue-500); cursor: pointer;" v-on:click="(event)=>{linkToAssets(event)}">download</td>
               <td scope="col">{{ softwareType }}</td>
               <td scope="col">{{ operatingSystem }}</td>
-              <td scope="col">{{ extractionSoftware }}</td>
               <td scope="col">{{ memoryFootprint }}</td>
               <td scope="col">44.1 KHz</td>
             </tr>
