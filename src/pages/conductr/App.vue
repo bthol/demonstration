@@ -17,7 +17,32 @@ const fileName = ref('ConductR.png');
 const fileDownloads: Array<string> = [
   '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.001',
   '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.002',
-  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.003'
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.003',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.004',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.005',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.006',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.007',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.008',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.009',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.010',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.011',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.012',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.013',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.014',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.015',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.016',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.017',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.018',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.019',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.020',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.021',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.022',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.023',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.024',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.025',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.026',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.027',
+  '/inst/zips/ConductR/ConductR-winx64-squirrel-installer.7z.028',
 ];
 const softwareType: string = 'Synth';
 const operatingSystem: string = 'Windows 11';
@@ -93,19 +118,39 @@ function handleMenu() {
 };
 
 // handle batch download
-function batchDownload(event: Event) {
-  const target: HTMLElement | null = event.target as HTMLElement;
-  if (target) {
-    target.innerText = 'downloaded';
+async function fileExists(url: string): Promise<boolean> {
+  try {
+    const response = await fetch(url, { method: 'HEAD' });
+    if (response.ok && response.headers.get('content-type') !== 'text/html') {
+      return true; // Returns true if status is 200-299, false for 404/etc.
+    } else {
+      console.error(`response.ok: ${response.ok}`, `content-type: ${response.headers.get('content-type') !== 'text/html'}`)
+      return false;
+    }
+  } catch (err) {
+    console.error(err);
+    return false;
   }
-  fileDownloads.forEach((file) => {
-    const link: HTMLAnchorElement = document.createElement('a');
-    link.href = file;
-    link.download = '';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  });
+};
+async function batchDownload(event: Event) {
+  const target: HTMLElement | null = event.target as HTMLElement;
+  if (target) {target.innerText = 'downloaded'};
+  for (let i = 0; i < fileDownloads.length; i++) {
+    // validate string
+    const file: string | undefined = fileDownloads[i]; // get string from array
+    if (!file || !file.startsWith('/inst/zips/')) {continue}; // skip bad strings
+    // validate file
+    const exists: boolean = await fileExists(file); // test file existence
+    if (exists) {
+      // download file
+      const link: HTMLAnchorElement = document.createElement('a');
+      link.href = file;
+      link.download = '';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
 };
 </script>
 
