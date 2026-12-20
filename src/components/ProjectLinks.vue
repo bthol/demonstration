@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
-
 // const root = `http://localhost:${import.meta.env.VITE_PORT}`; // development
 const root = 'https://demonstration-f118509618ea.herokuapp.com'; // production
 
+import { reactive, ref } from 'vue'
 const props = defineProps({
   searchTerm: {
     type: String,
@@ -20,7 +19,7 @@ const props = defineProps({
 const projectsEntry: Array<{name: string, publishDate: Date}> = [
   // project static data
   // date format: yyyy-mm-dd
-  {name: 'ConductR', publishDate: new Date('2026-11-15')},
+  {name: 'ConductR', publishDate: new Date('2027-01-01')},
   // synthetic data for testing
   // {name: 'Example1', publishDate: new Date('2026-11-18')},
   // {name: 'Example2', publishDate: new Date('2026-11-19')},

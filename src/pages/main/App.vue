@@ -17,14 +17,11 @@ const fileName = ref('Demo.jpg');
 let sectionList: Set<string> | Array<string> = new Set();
 let contentList: Set<string> | Array<string> = new Set();
 // populate set with subtitles
-sectionList.add('Subtitle');
-contentList.add('This is an example text 1. It will show how text will be rendered in section templates for the purpose of testing and adjusting to taste./Section templates allow for multiple paragraphs, so that content can be broken into multiple digestible and thematically-related parts. The result reads very much like an article.');
+sectionList.add('Purpose');
+contentList.add('The purpose of Demonstration is in the name: to demonstrate. It demonstrates project details in a singular extensible website platform serving to keep record of offline projects and as documentation for projects online and off.');
 
-sectionList.add('Another Subtitle');
-contentList.add('This is an example text 2. It will show how text will be rendered in section templates for the purpose of testing and adjusting to taste./Section templates allow for multiple paragraphs, so that content can be broken into multiple digestible and thematically-related parts. The result reads very much like an article.');
-
-sectionList.add('Yet Another Subtitle');
-contentList.add('This is an example text 3. It will show how text will be rendered in section templates for the purpose of testing and adjusting to taste./Section templates allow for multiple paragraphs, so that content can be broken into multiple digestible and thematically-related parts. The result reads very much like an article.');
+// sectionList.add('');
+// contentList.add('');
 
 // convert to array and wrap in reactive
 sectionList = reactive(Array.from(sectionList));
@@ -42,16 +39,16 @@ onMounted(() => {
 });
 
 // mobile environment test
-const mobileMaxWidth: number = 768; // pixels
-const mobile = ref<boolean>(window.innerWidth < mobileMaxWidth);
+const navMaxWidth: number = 1000; // pixels
+const navBreakPoint = ref<boolean>(window.innerWidth < navMaxWidth);
 window.addEventListener('resize', () => {
-  if (mobile.value) {
-    if (window.innerWidth < mobileMaxWidth) {
-      mobile.value = true;
+  if (navBreakPoint.value) {
+    if (window.innerWidth < navMaxWidth) {
+      navBreakPoint.value = true;
     }
   } else {
-    if (window.innerWidth > mobileMaxWidth) {
-      mobile.value = false;
+    if (window.innerWidth > navMaxWidth) {
+      navBreakPoint.value = false;
     }
   }
 });
@@ -82,7 +79,7 @@ function handleMenu() {
       
       <br>
 
-      <section v-if="mobile">
+      <section v-if="navBreakPoint && sectionList.length > 2">
         <div class="sub-title-layout text-xl font-bold">
           <h3>Outline</h3>
         </div>
@@ -97,7 +94,7 @@ function handleMenu() {
 
     </main>
     
-    <aside v-if="!mobile" ref="asideRight" class="text-l">
+    <aside v-if="!navBreakPoint && sectionList.length > 2" ref="asideRight" class="text-l">
       <div class="aside-label font-bold">Navigation</div>
       <SectionLinks :sectionList="sectionList" />
     </aside>
@@ -118,6 +115,7 @@ function handleMenu() {
 main, aside {
   max-height: 100vh;
   overflow-y: scroll;
+  overflow-x: hidden;
 }
 main {
   background-color: var(--solid-color-2);

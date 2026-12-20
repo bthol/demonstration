@@ -35,7 +35,7 @@ const linkSection = (id:string) => {
 .block-style {
   align-items: flex-start;
   flex-direction: column;
-  overflow-y: scroll;
+  overflow: hidden;
 }
 li {
   padding: 5px 8px;
@@ -43,7 +43,7 @@ li {
   cursor: pointer;
   color: var(--font-color-3);
   box-sizing: border-box;
-  width: 95%;
+  width: 100%;
 }
 li:hover {
   background-color: var(--solid-color-2);

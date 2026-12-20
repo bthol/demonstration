@@ -40,5 +40,6 @@ const imageSrc = computed(() => {
 img {
   margin: 5px;
   width: v-bind('props.imgWidth');
+  border-radius: 10px;
 }
 </style>
