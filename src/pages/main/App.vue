@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive } from 'vue'
 import Header from '../../components/Header.vue'
 import Footer from '../../components/Footer.vue'
 import PageTitle from '../../components/PageTitle.vue'
@@ -28,15 +28,15 @@ sectionList = reactive(Array.from(sectionList));
 contentList = reactive(Array.from(contentList));
 
 // dom refs
-const mainContent = ref<HTMLElement | null>(null);
+// const mainContent = ref<HTMLElement | null>(null);
 // const asideLeft = ref<HTMLElement | null>(null);
 // const asideRight = ref<HTMLElement | null>(null);
-onMounted(() => {
-  if (mainContent.value) {
-    // focus on content
-    mainContent.value.focus();
-  }
-});
+// onMounted(() => {
+//   if (mainContent.value) {
+//     // focus on content
+//     mainContent.value.focus();
+//   }
+// });
 
 // mobile environment test
 const navMaxWidth: number = 1000; // pixels
@@ -71,7 +71,7 @@ function handleMenu() {
       <ProjectLinks />
     </aside>
     
-    <main ref="mainContent" class="focus:outline-none">
+    <main ref="mainContent">
 
       <PageTitle :title="titleRef" />
       
