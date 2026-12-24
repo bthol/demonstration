@@ -71,7 +71,7 @@ function handleMenu() {
       <ProjectLinks />
     </aside>
     
-    <main ref="mainContent">
+    <main ref="mainContent" class="focus:outline-none">
 
       <PageTitle :title="titleRef" />
       
@@ -106,46 +106,4 @@ function handleMenu() {
 </template>
 
 <style scoped>
-.content-layout {
-  display: grid;
-  grid-template-columns: 1fr 5fr 1fr;
-  min-height: 100vh;
-  background-color: var(--solid-color-3);
-}
-main, aside {
-  max-height: 100vh;
-  overflow-y: scroll;
-  overflow-x: hidden;
-}
-main {
-  background-color: var(--solid-color-2);
-  grid-column: 2;
-  min-width: 300px;
-}
-.aside-label {
-  margin: 1rem;
-}
-.aside-left {
-  position: absolute;
-  left: 0px;
-  width: 85vw;
-  background-color: var(--solid-color-2);
-  box-shadow: 0px 5px 8px 2px rgba(0, 0, 0, 0.2);
-}
-.slide-open {
-  animation: slide-open  240ms cubic-bezier(0.475, 0.170, 0.000, 0.610);
-}
-@keyframes slide-open {
-  0% {
-    left: -100%;
-  }
-  100% {
-    left: 0%;
-  }
-}
-@media (min-width: 768px) {
-  .aside-left {
-    width: 25vw;
-  }
-}
 </style>

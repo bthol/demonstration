@@ -7,18 +7,22 @@ import ContentSection from '../../components/ContentSection.vue'
 import SectionOutline from '../../components/SectionOutline.vue'
 import SectionLinks from '../../components/SectionLinks.vue'
 import ProjectLinks from '../../components/ProjectLinks.vue'
+import Table from '../../components/Table.vue'
 import Image from '../../components/Image.vue'
 
 // store refs
 const titleRef = ref('ConductR');
 const fileName = ref('ConductR.png');
 
-// specifications
+// specifications tabular data
 const downloadLink: URL = new URL('https://github.com/bthol/Conductr/releases');
 const duplicateLink: URL = new URL('https://github.com/bthol/Conductr/releases'); // security check resource
-const softwareType: string = 'Synth';
-const operatingSystem: string = 'Windows 11';
-const memoryFootprint: string = '250 MB';
+const tabular: Array<Array<any>> = [
+  ['Type', 'Synth'],
+  ['OS', 'Windowws 11'],
+  ['RAM', '250 MB'],
+  ['Sample Rate', '44.1 KHz'],
+];
 
 // declare new sets for section titles and content
 let sectionList: Set<string> | Array<string> = new Set();
@@ -87,38 +91,6 @@ const showMenu = ref<boolean>(false);
 function handleMenu() {
   showMenu.value = !showMenu.value;
 };
-
-// handle download
-async function linkToAssets(event: Event) {
-  const target: HTMLElement | null = event.target as HTMLElement;
-  if (target && target.classList.contains('element-link-trigger')) {
-    if (downloadLink.href === duplicateLink.href) {
-      if (downloadLink.protocol === 'http:' || downloadLink.protocol === 'https:') {
-
-        const link: HTMLAnchorElement = document.createElement('a');
-        link.rel = 'noopener noreferrer';
-        link.target = '_blank';
-        link.href = downloadLink.toString();
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-      } else {
-        // user feedback
-        target.style.color = 'red';
-        target.innerText = 'error';
-        console.error('URL protocol error');
-      }
-  
-    } else {
-      // user feedback
-      target.style.color = 'red';
-      target.innerText = 'error';
-      console.error(`URL href error`);
-    }
-      
-  };
-};
 </script>
 
 <template>
@@ -132,35 +104,13 @@ async function linkToAssets(event: Event) {
       <ProjectLinks />
     </aside>
     
-    <main ref="mainContent">
+    <main ref="mainContent" class="focus:outline-none">
 
       <PageTitle :title="titleRef" />
       
       <Image :fileName="fileName" imgAlt="page-image" imgWidth="50vmin" />
       
-      <div class="center-horizontal">
-        <table style="padding: 12px;" cellspacing="1">
-          <caption scope="row" colspan="5">Specifications</caption>
-          <thead>
-            <tr>
-              <th scope="col">Link</th>
-              <th scope="col">Type</th>
-              <th scope="col">OS</th>
-              <th scope="col">RAM</th>
-              <th scope="col">Audio Sample Rate</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="element-link-trigger" scope="col" style="color: var(--color-blue-500); cursor: pointer;" v-on:click="(event)=>{linkToAssets(event)}">download</td>
-              <td scope="col">{{ softwareType }}</td>
-              <td scope="col">{{ operatingSystem }}</td>
-              <td scope="col">{{ memoryFootprint }}</td>
-              <td scope="col">44.1 KHz</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <Table :tabular="tabular" :link="downloadLink" :checkLink="duplicateLink" />
       
       <br>
 
@@ -191,50 +141,4 @@ async function linkToAssets(event: Event) {
 </template>
 
 <style scoped>
-.content-layout {
-  display: grid;
-  grid-template-columns: 1fr 5fr 1fr;
-  min-height: 100vh;
-  background-color: var(--solid-color-3);
-}
-main, aside {
-  max-height: 100vh;
-  overflow-y: scroll;
-  overflow-x: hidden;
-}
-main {
-  background-color: var(--solid-color-2);
-  grid-column: 2;
-  min-width: 300px;
-}
-.aside-label {
-  margin: 1rem;
-}
-.aside-left {
-  position: absolute;
-  left: 0px;
-  width: 85vw;
-  background-color: var(--solid-color-2);
-  box-shadow: 0px 5px 8px 2px rgba(0, 0, 0, 0.2);
-}
-.center-horizontal {
-  display: flex;
-  justify-content: center;
-}
-.slide-open {
-  animation: slide-open 240ms cubic-bezier(0.475, 0.170, 0.000, 0.610);
-}
-@media (min-width: 768px) {
-  .aside-left {
-    width: 25vw;
-  }
-}
-@keyframes slide-open {
-  0% {
-    left: -100%;
-  }
-  100% {
-    left: 0%;
-  }
-}
 </style>

@@ -65,7 +65,7 @@ watch(searchFieldRef, (el) => {
 
     <div v-if="showSearch" id="search-list">
       <div class="searchbar">
-        <input ref="searchFieldRef" v-model.trim.lazy="searchTerm" type="text" placeholder="project name" selected>
+        <input ref="searchFieldRef" v-model.trim.lazy="searchTerm" class="focus:outline-none" type="text" placeholder="project name" selected>
         <button type="button" @click="handleSearch">search</button>
       </div>
       <ProjectLinks v-if="showSearchResults" :key="searchResultsKey" :searchTerm="searchTerm" :searching="true" />
